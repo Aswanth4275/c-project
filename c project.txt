@@ -1,0 +1,95 @@
+#include <stdio.h>
+
+int main()
+{
+    char patientName[50][100];
+    int patientAge[50];
+    int count = 0;
+    int choice, i, searchNo;
+
+    do
+    {
+        printf("\n===== CLINIC PATIENT RECORDS =====\n");
+        printf("1. Add Patient\n");
+        printf("2. View All Patients\n");
+        printf("3. Search Patient by S.No\n");
+        printf("4. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                if (count == 50)
+                {
+                    printf("Patient record limit reached!\n");
+                }
+                else
+                {
+                    printf("Enter patient name: ");
+                    scanf(" %99[^\n]", patientName[count]);
+
+                    printf("Enter patient age: ");
+                    scanf("%d", &patientAge[count]);
+
+                    count++;
+
+                    printf("Patient record added successfully!\n");
+                    printf("Assigned S.No: %d\n", count);
+                }
+                break;
+
+            case 2:
+                if (count == 0)
+                {
+                    printf("No patient records available!\n");
+                }
+                else
+                {
+                    printf("\nPatient Records:\n");
+                    printf("--------------------------------------\n");
+                    printf("S.No\tPatient Name\tAge\n");
+                    printf("--------------------------------------\n");
+
+                    for (i = 0; i < count; i++)
+                    {
+                        printf("%d\t%-20s\t%d\n",
+                               i + 1,
+                               patientName[i],
+                               patientAge[i]);
+                    }
+                }
+                break;
+
+            case 3:
+                printf("Enter the patient S.No to search: ");
+                scanf("%d", &searchNo);
+
+                if (searchNo >= 1 && searchNo <= count)
+                {
+                    i = searchNo - 1;
+
+                    printf("\nPatient Found!\n");
+                    printf("S.No          : %d\n", searchNo);
+                    printf("Patient Name  : %s\n", patientName[i]);
+                    printf("Age           : %d\n", patientAge[i]);
+                }
+                else
+                {
+                    printf("Patient not found!\n");
+                }
+                break;
+
+            case 4:
+                printf("Exiting Clinic Patient Records.\n");
+                break;
+
+            default:
+                printf("Invalid choice, please try again!\n");
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
